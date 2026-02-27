@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  clerkId   String     @unique
+  email     String     @unique
+  name      String?
+  createdAt DateTime   @default(now())
+  offers    Offer[]
+  purchases Purchase[]
+}
+
+model Offer {
+  id          String     @id @default(cuid())
+  title       String
+  description String
+  price       Int
+  tags        String[]
+  isActive    Boolean    @default(true)
+  contactInfo String
+  sellerId    String
+  seller      User       @relation(fields: [sellerId], references: [id])
+  purchases   Purchase[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([price])
+  @@index([isActive])
+}
+
+model Purchase {
+  id                    String         @id @default(cuid())
+  budgetMin             Int
+  budgetMax             Int
+  stripeSessionId       String         @unique
+  stripePaymentIntentId String?
+  amountPaid            Int
+  status                PurchaseStatus @default(PENDING)
+  offerId               String?
+  offer                 Offer?         @relation(fields: [offerId], references: [id])
+  buyerId               String
+  buyer                 User           @relation(fields: [buyerId], references: [id])
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  @@index([buyerId])
+  @@index([stripeSessionId])
+}
+
+enum PurchaseStatus {
+  PENDING
+  PAID
+  FAILED
+}
