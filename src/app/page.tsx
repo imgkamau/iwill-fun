@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { TagBadge } from '@/components/tag-badge'
+import { ChaosFeed } from '@/components/chaos-feed'
 
 const EXAMPLE_OFFERS = [
   {
@@ -19,13 +20,13 @@ const EXAMPLE_OFFERS = [
   {
     title: 'I will draw your pet as a medieval knight',
     description: 'Send me a photo of your pet and receive a charming digital illustration of them clad in shining armor.',
-    tags: ['art', 'design'],
+    tags: ['art', 'pet'],
     price: '$15–$30',
   },
   {
     title: 'I will review your code and be brutally honest',
     description: "Share a GitHub repo or paste code. I'll tell you what's actually wrong, not just what style guide says.",
-    tags: ['code', 'review'],
+    tags: ['code', 'nerdy'],
     price: '$5–$15',
   },
 ]
@@ -104,7 +105,7 @@ export default function HomePage() {
                 <CardTitle className="text-base">{offer.title}</CardTitle>
                 <div className="flex gap-1 flex-wrap">
                   {offer.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary">{tag}</Badge>
+                    <TagBadge key={tag} tag={tag} />
                   ))}
                 </div>
               </CardHeader>
@@ -115,6 +116,12 @@ export default function HomePage() {
             </Card>
           ))}
         </div>
+      </section>
+
+      {/* Recent chaos feed */}
+      <section className="flex flex-col gap-6">
+        <h2 className="text-2xl font-bold">Recent chaos 🎲</h2>
+        <ChaosFeed />
       </section>
 
       {/* CTA for sellers */}

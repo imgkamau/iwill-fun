@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Nav } from '@/components/nav'
+import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
 export const dynamic = 'force-dynamic'
@@ -28,12 +29,14 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background`}>
-          <Nav />
-          <main className="container mx-auto px-4 py-8">
-            {children}
-          </main>
+          <ThemeProvider>
+            <Nav />
+            <main className="container mx-auto px-4 py-8">
+              {children}
+            </main>
+          </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>

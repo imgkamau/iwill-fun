@@ -3,9 +3,9 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useSearchParams, useRouter, usePathname } from 'next/navigation'
 import { OfferCard } from '@/components/offer-card'
-import { Badge } from '@/components/ui/badge'
+import { TagBadge } from '@/components/tag-badge'
 import { Button } from '@/components/ui/button'
-import { ALLOWED_TAGS, BUDGET_RANGES } from '@/lib/constants'
+import { ALLOWED_TAGS, BUDGET_RANGES, TAG_META } from '@/lib/constants'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 interface Offer {
@@ -26,7 +26,6 @@ export function OfferFeed() {
 
   const tag = searchParams.get('tag') ?? ''
   const budget = searchParams.get('budget') ?? ''
-
   const selectedRange = BUDGET_RANGES.find((r) => r.label === budget)
 
   const fetchOffers = useCallback(async () => {
@@ -43,47 +42,48 @@ export function OfferFeed() {
     setLoading(false)
   }, [tag, selectedRange])
 
-  useEffect(() => {
-    fetchOffers()
-  }, [fetchOffers])
+  useEffect(() => { fetchOffers() }, [fetchOffers])
 
   function setFilter(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString())
-    if (value) {
-      params.set(key, value)
-    } else {
-      params.delete(key)
-    }
+    if (value) { params.set(key, value) } else { params.delete(key) }
     router.push(`${pathname}?${params}`)
   }
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Filters */}
-      <div className="flex flex-wrap gap-3 items-center">
-        <span className="text-sm font-medium text-muted-foreground">Filter by tag:</span>
-        <div className="flex flex-wrap gap-1">
-          <Badge
-            variant={tag === '' ? 'default' : 'outline'}
-            className="cursor-pointer"
-            onClick={() => setFilter('tag', '')}
-          >
-            All
-          </Badge>
-          {ALLOWED_TAGS.map((t) => (
-            <Badge
+      {/* Tag filters */}
+      <div className="flex flex-wrap gap-2 items-center">
+        <button
+          onClick={() => setFilter('tag', '')}
+          className={`text-xs px-3 py-1 rounded-full border transition-colors ${
+            tag === ''
+              ? 'bg-primary text-primary-foreground border-primary'
+              : 'bg-background hover:bg-muted border-border'
+          }`}
+        >
+          🎲 All
+        </button>
+        {ALLOWED_TAGS.map((t) => {
+          const meta = TAG_META[t] ?? { emoji: '🎲', color: '' }
+          const isActive = tag === t
+          return (
+            <button
               key={t}
-              variant={tag === t ? 'default' : 'outline'}
-              className="cursor-pointer"
               onClick={() => setFilter('tag', t)}
+              className={`text-xs px-3 py-1 rounded-full border transition-colors ${
+                isActive
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-background hover:bg-muted border-border'
+              }`}
             >
-              {t}
-            </Badge>
-          ))}
-        </div>
+              {meta.emoji} {t}
+            </button>
+          )
+        })}
         <div className="ml-auto">
           <Select value={budget} onValueChange={(v) => setFilter('budget', v === 'all' ? '' : v)}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-[140px] text-xs h-8">
               <SelectValue placeholder="Any price" />
             </SelectTrigger>
             <SelectContent>
@@ -106,12 +106,12 @@ export function OfferFeed() {
       ) : offers.length === 0 ? (
         <div className="text-center py-16 text-muted-foreground">
           <p className="text-lg">No offers found</p>
-          <p className="text-sm mt-1">Try adjusting your filters</p>
+          <p className="text-sm mt-1">Try a different filter</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {offers.map((offer) => (
-            <OfferCard key={offer.id} offer={offer} />
+            <OfferCard key={offer.id} offer={offer} showShare />
           ))}
         </div>
       )}

@@ -50,11 +50,23 @@ model Purchase {
   offer                 Offer?         @relation(fields: [offerId], references: [id])
   buyerId               String
   buyer                 User           @relation(fields: [buyerId], references: [id])
+  feedback              Feedback?
   createdAt             DateTime       @default(now())
   updatedAt             DateTime       @updatedAt
 
   @@index([buyerId])
   @@index([stripeSessionId])
+}
+
+model Feedback {
+  id         String   @id @default(cuid())
+  purchaseId String   @unique
+  purchase   Purchase @relation(fields: [purchaseId], references: [id])
+  thumbsUp   Boolean
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  @@index([purchaseId])
 }
 
 enum PurchaseStatus {

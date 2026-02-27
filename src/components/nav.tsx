@@ -3,7 +3,21 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { SignInButton, SignUpButton, UserButton, useAuth } from '@clerk/nextjs'
+import { useTheme } from 'next-themes'
 import { Button } from '@/components/ui/button'
+
+function ThemeToggle() {
+  const { theme, setTheme } = useTheme()
+  return (
+    <button
+      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      className="text-muted-foreground hover:text-foreground transition-colors text-lg"
+      aria-label="Toggle dark mode"
+    >
+      {theme === 'dark' ? '☀️' : '🌙'}
+    </button>
+  )
+}
 
 export function Nav() {
   const pathname = usePathname()
@@ -40,7 +54,8 @@ export function Nav() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
           {isSignedIn ? (
             <UserButton afterSignOutUrl="/" />
           ) : (

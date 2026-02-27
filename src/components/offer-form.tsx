@@ -7,8 +7,9 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { ALLOWED_TAGS, BUDGET_RANGES } from '@/lib/constants'
+import { ALLOWED_TAGS, BUDGET_RANGES, TAG_META } from '@/lib/constants'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { OfferIdeaGenerator } from '@/components/offer-idea-generator'
 
 interface OfferFormProps {
   initialValues?: {
@@ -106,6 +107,7 @@ export function OfferForm({ initialValues, mode }: OfferFormProps) {
               maxLength={100}
             />
             <p className="text-xs text-muted-foreground">Start with "I will..."</p>
+            <OfferIdeaGenerator budgetLabel={priceRange} onSelect={setTitle} />
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -141,16 +143,19 @@ export function OfferForm({ initialValues, mode }: OfferFormProps) {
           <div className="flex flex-col gap-1.5">
             <label className="text-sm font-medium">Tags (pick 1–5)</label>
             <div className="flex flex-wrap gap-1.5">
-              {ALLOWED_TAGS.map((tag) => (
-                <Badge
-                  key={tag}
-                  variant={tags.includes(tag) ? 'default' : 'outline'}
-                  className="cursor-pointer"
-                  onClick={() => toggleTag(tag)}
-                >
-                  {tag}
-                </Badge>
-              ))}
+              {ALLOWED_TAGS.map((tag) => {
+                const meta = TAG_META[tag] ?? { emoji: '🎲' }
+                return (
+                  <Badge
+                    key={tag}
+                    variant={tags.includes(tag) ? 'default' : 'outline'}
+                    className="cursor-pointer"
+                    onClick={() => toggleTag(tag)}
+                  >
+                    {meta.emoji} {tag}
+                  </Badge>
+                )
+              })}
             </div>
           </div>
 

@@ -43,13 +43,25 @@ export async function POST(request: NextRequest) {
         price: { gte: purchase.budgetMin, lte: purchase.budgetMax },
         sellerId: { not: purchase.buyerId },
       },
-      select: { id: true },
+      select: {
+        id: true,
+        purchases: {
+          where: { status: 'PAID' },
+          select: { feedback: { select: { thumbsUp: true } } },
+        },
+      },
     })
 
     let offerId: string | null = null
     if (matchingOffers.length > 0) {
-      const randomIndex = Math.floor(Math.random() * matchingOffers.length)
-      offerId = matchingOffers[randomIndex].id
+      // Weight by seller thumbsUp ratio — good sellers get 2x chance, unrated get 1x
+      const weighted = matchingOffers.flatMap((offer) => {
+        const feedbacks = offer.purchases.map((p) => p.feedback).filter((f) => f !== null)
+        if (feedbacks.length < 3) return [offer.id]
+        const ratio = feedbacks.filter((f) => f.thumbsUp).length / feedbacks.length
+        return ratio >= 0.8 ? [offer.id, offer.id] : [offer.id]
+      })
+      offerId = weighted[Math.floor(Math.random() * weighted.length)]
     }
 
     await prisma.purchase.update({
