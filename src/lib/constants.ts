@@ -35,13 +35,13 @@ export const TAG_META: Record<string, { emoji: string; color: string }> = {
 }
 
 export const CHAOS_SEEDS = [
-  { emoji: '😂', paid: 10, outcome: 'got a savage roast of my dating profile — honestly deserved' },
-  { emoji: '🎨', paid: 5, outcome: 'received my cat drawn as a Victorian duchess. framed it.' },
-  { emoji: '🔥', paid: 15, outcome: 'my LinkedIn got annihilated in 3 sentences. sent it to my boss.' },
-  { emoji: '🤓', paid: 5, outcome: "someone reviewed my code and found a bug I'd had for 2 years" },
-  { emoji: '😭', paid: 12, outcome: 'got a personalized breakup speech written for me. 10/10 would recommend' },
-  { emoji: '🎵', paid: 15, outcome: 'my startup name was turned into a sea shanty. investors loved it.' },
-  { emoji: '🐱', paid: 7, outcome: 'received a pirate accent narration of my grocery list. peak content.' },
+  { emoji: '😂', paid: 1000, outcome: 'got a savage roast of my dating profile — honestly deserved' },
+  { emoji: '🎨', paid: 500, outcome: 'received my cat drawn as a Victorian duchess. framed it.' },
+  { emoji: '🔥', paid: 1500, outcome: 'my LinkedIn got annihilated in 3 sentences. sent it to my boss.' },
+  { emoji: '🤓', paid: 500, outcome: "someone reviewed my code and found a bug I'd had for 2 years" },
+  { emoji: '😭', paid: 1200, outcome: 'got a personalized breakup speech written for me. 10/10 would recommend' },
+  { emoji: '🎵', paid: 1500, outcome: 'my startup name was turned into a sea shanty. investors loved it.' },
+  { emoji: '🐱', paid: 700, outcome: 'received a pirate accent narration of my grocery list. peak content.' },
 ]
 
 export const LOADING_MESSAGES = [
