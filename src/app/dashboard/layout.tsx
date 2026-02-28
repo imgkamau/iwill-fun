@@ -32,6 +32,12 @@ export default async function DashboardLayout({
           My Offers
         </Link>
         <Link
+          href="/dashboard/sales"
+          className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+        >
+          My Sales
+        </Link>
+        <Link
           href="/dashboard/purchases"
           className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
         >

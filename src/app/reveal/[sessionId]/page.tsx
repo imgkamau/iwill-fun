@@ -1,6 +1,6 @@
 import { RevealCard } from '@/components/reveal-card'
 
-export const metadata = { title: 'Your Reveal — I Will Fun' }
+export const metadata = { title: 'Your Reveal — Blind I Will' }
 
 type PageParams = { params: Promise<{ sessionId: string }> }
 

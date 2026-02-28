@@ -28,7 +28,7 @@ export function Nav() {
       <div className="container mx-auto px-4 flex h-14 items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/" className="font-bold text-lg">
-            I Will Fun
+            Blind I Will
           </Link>
           <nav className="flex items-center gap-4 text-sm">
             <Link

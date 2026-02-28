@@ -25,6 +25,7 @@ export async function GET(request: NextRequest) {
         amountPaid: true,
         budgetMin: true,
         budgetMax: true,
+        buyerId: true,
         createdAt: true,
         offer: {
           select: {

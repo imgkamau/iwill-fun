@@ -18,6 +18,7 @@ model User {
   createdAt DateTime   @default(now())
   offers    Offer[]
   purchases Purchase[]
+  messages  Message[]
 }
 
 model Offer {
@@ -51,6 +52,7 @@ model Purchase {
   buyerId               String
   buyer                 User           @relation(fields: [buyerId], references: [id])
   feedback              Feedback?
+  messages              Message[]
   createdAt             DateTime       @default(now())
   updatedAt             DateTime       @updatedAt
 
@@ -67,6 +69,19 @@ model Feedback {
   createdAt  DateTime @default(now())
 
   @@index([purchaseId])
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  purchaseId String
+  purchase   Purchase @relation(fields: [purchaseId], references: [id])
+  senderId   String
+  sender     User     @relation(fields: [senderId], references: [id])
+  content    String
+  createdAt  DateTime @default(now())
+
+  @@index([purchaseId])
+  @@index([senderId])
 }
 
 enum PurchaseStatus {

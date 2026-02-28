@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest:*)",
+      "Bash(cp:*)",
+      "Bash(rsync:*)",
+      "Bash(powershell:*)",
+      "Bash(tar:*)",
+      "Bash(npm install:*)",
+      "Bash(rm:*)",
+      "Bash(cmd:*)",
+      "Bash(npx shadcn@latest:*)",
+      "Bash(npx prisma:*)",
+      "Bash(node:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(git add:*)",
+      "Bash(railway init:*)",
+      "Bash(railway add:*)",
+      "Bash(railway status:*)",
+      "Bash(railway service:*)",
+      "Bash(railway variables:*)",
+      "Bash(railway:*)",
+      "Bash(python:*)",
+      "Bash(MSYS_NO_PATHCONV=1 railway variables:*)",
+      "Bash(git restore:*)",
+      "Bash(git commit:*)",
+      "Bash(C:/Users/gwaru/AppData/Roaming/npm/railway.cmd variables:*)",
+      "Bash(C:/Users/gwaru/AppData/Roaming/npm/railway.cmd up:*)",
+      "Bash(C:/Users/gwaru/AppData/Roaming/npm/railway.cmd run:*)",
+      "Bash(DATABASE_URL=\"postgresql://postgres:BUzaAZwjyTeUhATIIReLsvqwtBtRnNRe@crossover.proxy.rlwy.net:27784/railway\" npx ts-node:*)",
+      "Bash(MSYS_NO_PATHCONV=1 :/Users/gwaru/AppData/Roaming/npm/railway.cmd variables:*)",
+      "Bash(C:/Users/gwaru/AppData/Roaming/npm/railway.cmd logs:*)",
+      "Bash(mkdir:*)"
+    ]
+  }
+}

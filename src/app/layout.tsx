@@ -18,8 +18,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'I Will Fun — Blind Micro-Favors Marketplace',
-  description: 'Buy a random "I will..." favor. Sellers compete for your blind bid.',
+  title: 'Blind I Will — Blind Micro-Favors Marketplace',
+  description: 'Buy a random "I will..." favor. Pay blind, reveal later.',
 }
 
 export default function RootLayout({

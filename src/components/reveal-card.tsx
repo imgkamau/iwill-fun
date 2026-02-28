@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { TagBadge } from '@/components/tag-badge'
 import { FeedbackForm } from '@/components/feedback-form'
 import { ShareButton } from '@/components/share-button'
+import { MessageThread } from '@/components/message-thread'
 import Link from 'next/link'
 import { LOADING_MESSAGES } from '@/lib/constants'
 
@@ -15,6 +16,7 @@ interface PurchaseData {
   amountPaid: number
   budgetMin: number
   budgetMax: number
+  buyerId: string
   offer?: {
     id: string
     title: string
@@ -136,7 +138,7 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
     )
   }
 
-  const { offer, amountPaid, id: purchaseId } = purchase
+  const { offer, amountPaid, id: purchaseId, buyerId } = purchase
 
   if (!offer) {
     return (
@@ -177,14 +179,7 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
         <CardContent className="flex flex-col gap-4">
           <p className="text-sm">{offer.description}</p>
 
-          {offer.contactInfo && (
-            <div className="bg-muted rounded-lg p-4">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
-                Contact your seller
-              </p>
-              <p className="font-medium">{offer.contactInfo}</p>
-            </div>
-          )}
+          <MessageThread purchaseId={purchaseId} currentUserId={buyerId} otherPartyLabel={offer.seller.name ?? 'Seller'} />
 
           <FeedbackForm purchaseId={purchaseId} offerTitle={offer.title} />
         </CardContent>
