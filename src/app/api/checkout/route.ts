@@ -72,7 +72,6 @@ export async function POST(request: NextRequest) {
 
   // Create Stripe Checkout session
   const session = await stripe.checkout.sessions.create({
-    automatic_payment_methods: { enabled: true },
     line_items: [
       {
         price_data: {
