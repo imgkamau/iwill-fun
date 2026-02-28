@@ -9,25 +9,25 @@ const EXAMPLE_OFFERS = [
     title: 'I will roast your LinkedIn bio',
     description: 'Send me your LinkedIn URL and I will write a savage, yet constructive roast of your professional self-presentation.',
     tags: ['roast', 'writing'],
-    price: '$5–$15',
+    price: '$10',
   },
   {
     title: 'I will name your startup',
     description: "Give me 3 adjectives that describe your startup and I'll come up with 10 name ideas that don't end in -ly.",
     tags: ['writing', 'advice'],
-    price: '$1–$5',
+    price: '$5',
   },
   {
     title: 'I will draw your pet as a medieval knight',
     description: 'Send me a photo of your pet and receive a charming digital illustration of them clad in shining armor.',
     tags: ['art', 'pet'],
-    price: '$15–$30',
+    price: '$15',
   },
   {
     title: 'I will review your code and be brutally honest',
     description: "Share a GitHub repo or paste code. I'll tell you what's actually wrong, not just what style guide says.",
     tags: ['code', 'nerdy'],
-    price: '$5–$15',
+    price: '$8',
   },
 ]
 
