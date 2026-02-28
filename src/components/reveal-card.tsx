@@ -174,12 +174,12 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
           <div className="flex gap-1 flex-wrap">
             {offer.tags.map((tag) => <TagBadge key={tag} tag={tag} />)}
           </div>
-          <p className="text-sm text-muted-foreground">by {offer.seller.name ?? 'Anonymous'}</p>
+          <p className="text-sm text-muted-foreground">by {offer.seller.name ? offer.seller.name.split(' ')[0] : 'Anonymous'}</p>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <p className="text-sm">{offer.description}</p>
 
-          <MessageThread purchaseId={purchaseId} currentUserId={buyerId} otherPartyLabel={offer.seller.name ?? 'Seller'} />
+          <MessageThread purchaseId={purchaseId} currentUserId={buyerId} otherPartyLabel={offer.seller.name ? offer.seller.name.split(' ')[0] : 'Seller'} />
 
           <FeedbackForm purchaseId={purchaseId} offerTitle={offer.title} />
         </CardContent>

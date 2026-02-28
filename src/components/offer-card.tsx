@@ -50,7 +50,7 @@ export function OfferCard({ offer, actions, showShare = false }: OfferCardProps)
         {offer.seller && (
           <div className="flex items-center gap-2 flex-wrap">
             <p className="text-xs text-muted-foreground">
-              by {offer.seller.name ?? 'Anonymous'}
+              by {offer.seller.name ? offer.seller.name.split(' ')[0] : 'Anonymous'}
             </p>
             {offer.seller.thumbsUpCount !== undefined && offer.seller.totalFeedback !== undefined && (
               <SellerBadge
