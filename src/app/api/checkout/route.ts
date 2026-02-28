@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@clerk/nextjs/server'
+import { auth, currentUser } from '@clerk/nextjs/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { stripe } from '@/lib/stripe'
@@ -36,10 +36,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid budget range' }, { status: 400 })
   }
 
-  const user = await prisma.user.findUnique({ where: { clerkId: userId } })
-  if (!user) {
-    return NextResponse.json({ error: 'User not found' }, { status: 404 })
+  const clerkUser = await currentUser()
+  if (!clerkUser) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const user = await prisma.user.upsert({
+    where: { clerkId: userId },
+    update: {},
+    create: {
+      clerkId: userId,
+      email: clerkUser.emailAddresses[0]?.emailAddress ?? '',
+      name: clerkUser.fullName ?? clerkUser.firstName ?? null,
+    },
+  })
 
   // Check that at least one matching offer exists (excluding buyer's own offers)
   const matchingOfferCount = await prisma.offer.count({
