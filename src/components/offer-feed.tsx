@@ -5,8 +5,7 @@ import { useSearchParams, useRouter, usePathname } from 'next/navigation'
 import { OfferCard } from '@/components/offer-card'
 import { TagBadge } from '@/components/tag-badge'
 import { Button } from '@/components/ui/button'
-import { ALLOWED_TAGS, BUDGET_RANGES, TAG_META } from '@/lib/constants'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { ALLOWED_TAGS, TAG_META } from '@/lib/constants'
 
 interface Offer {
   id: string
@@ -25,22 +24,16 @@ export function OfferFeed() {
   const [loading, setLoading] = useState(true)
 
   const tag = searchParams.get('tag') ?? ''
-  const budget = searchParams.get('budget') ?? ''
-  const selectedRange = BUDGET_RANGES.find((r) => r.label === budget)
 
   const fetchOffers = useCallback(async () => {
     setLoading(true)
     const params = new URLSearchParams()
     if (tag) params.set('tag', tag)
-    if (selectedRange) {
-      params.set('minPrice', String(selectedRange.min))
-      params.set('maxPrice', String(selectedRange.max))
-    }
     const res = await fetch(`/api/offers?${params}`)
     const data = await res.json()
     setOffers(data)
     setLoading(false)
-  }, [tag, selectedRange])
+  }, [tag])
 
   useEffect(() => { fetchOffers() }, [fetchOffers])
 
@@ -81,19 +74,6 @@ export function OfferFeed() {
             </button>
           )
         })}
-        <div className="ml-auto">
-          <Select value={budget} onValueChange={(v) => setFilter('budget', v === 'all' ? '' : v)}>
-            <SelectTrigger className="w-[140px] text-xs h-8">
-              <SelectValue placeholder="Any price" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Any price</SelectItem>
-              {BUDGET_RANGES.map((r) => (
-                <SelectItem key={r.label} value={r.label}>{r.label}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
       </div>
 
       {/* Results */}

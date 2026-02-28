@@ -6,10 +6,12 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
+import { Slider } from '@/components/ui/slider'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ALLOWED_TAGS, BUDGET_RANGES, TAG_META } from '@/lib/constants'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { OfferIdeaGenerator } from '@/components/offer-idea-generator'
+
+const RANGE = BUDGET_RANGES[0]
 
 interface OfferFormProps {
   initialValues?: {
@@ -27,13 +29,11 @@ export function OfferForm({ initialValues, mode }: OfferFormProps) {
   const router = useRouter()
   const [title, setTitle] = useState(initialValues?.title ?? '')
   const [description, setDescription] = useState(initialValues?.description ?? '')
-  const [priceRange, setPriceRange] = useState<string>(() => {
-    if (!initialValues?.price) return ''
-    const match = BUDGET_RANGES.find(
-      (r) => initialValues.price! >= r.min && initialValues.price! <= r.max
-    )
-    return match?.label ?? ''
-  })
+  const [price, setPrice] = useState<number>(
+    initialValues?.price && initialValues.price >= RANGE.min && initialValues.price <= RANGE.max
+      ? initialValues.price
+      : RANGE.max
+  )
   const [tags, setTags] = useState<string[]>(initialValues?.tags ?? [])
   const [contactInfo, setContactInfo] = useState(initialValues?.contactInfo ?? '')
   const [error, setError] = useState('')
@@ -48,13 +48,6 @@ export function OfferForm({ initialValues, mode }: OfferFormProps) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
-
-    const range = BUDGET_RANGES.find((r) => r.label === priceRange)
-    if (!range) {
-      setError('Please select a price range')
-      return
-    }
-
     setLoading(true)
     try {
       const url = mode === 'edit' && initialValues?.id
@@ -65,13 +58,7 @@ export function OfferForm({ initialValues, mode }: OfferFormProps) {
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title,
-          description,
-          price: range.max,
-          tags,
-          contactInfo,
-        }),
+        body: JSON.stringify({ title, description, price, tags, contactInfo }),
       })
 
       if (!res.ok) {
@@ -107,7 +94,7 @@ export function OfferForm({ initialValues, mode }: OfferFormProps) {
               maxLength={100}
             />
             <p className="text-xs text-muted-foreground">Start with "I will..."</p>
-            <OfferIdeaGenerator budgetLabel={priceRange} onSelect={setTitle} />
+            <OfferIdeaGenerator budgetLabel={RANGE.label} onSelect={setTitle} />
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -124,20 +111,24 @@ export function OfferForm({ initialValues, mode }: OfferFormProps) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium">Price range</label>
-            <Select value={priceRange} onValueChange={setPriceRange}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select a price range" />
-              </SelectTrigger>
-              <SelectContent>
-                {BUDGET_RANGES.map((r) => (
-                  <SelectItem key={r.label} value={r.label}>{r.label}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <p className="text-xs text-muted-foreground">
-              Buyers pay the max of your range. You get matched to buyers in this range.
-            </p>
+            <label className="text-sm font-medium">Your price</label>
+            <div className="flex flex-col gap-3 p-4 rounded-lg border bg-muted/30">
+              <div className="flex items-center justify-between">
+                <p className="text-xs text-muted-foreground">Buyers spending at least this much will be matched to you</p>
+                <span className="text-xl font-black text-primary">${(price / 100).toFixed(0)}</span>
+              </div>
+              <Slider
+                min={RANGE.min}
+                max={RANGE.max}
+                step={100}
+                value={[price]}
+                onValueChange={([val]) => setPrice(val)}
+              />
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>$1</span>
+                <span>$15</span>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -170,23 +161,17 @@ export function OfferForm({ initialValues, mode }: OfferFormProps) {
               maxLength={500}
             />
             <p className="text-xs text-muted-foreground">
-              This is revealed to buyers only after they pay. Do not include sensitive personal info.
+              Revealed to buyers only after they pay.
             </p>
           </div>
 
-          {error && (
-            <p className="text-sm text-destructive">{error}</p>
-          )}
+          {error && <p className="text-sm text-destructive">{error}</p>}
 
           <div className="flex gap-3">
             <Button type="submit" disabled={loading || tags.length === 0}>
               {loading ? 'Saving...' : mode === 'create' ? 'Post offer' : 'Save changes'}
             </Button>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => router.push('/dashboard/offers')}
-            >
+            <Button type="button" variant="outline" onClick={() => router.push('/dashboard/offers')}>
               Cancel
             </Button>
           </div>

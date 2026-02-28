@@ -1,8 +1,5 @@
 export const BUDGET_RANGES = [
-  { label: '$1–$5',   min: 100,  max: 500  },
-  { label: '$5–$15',  min: 500,  max: 1500 },
-  { label: '$15–$30', min: 1500, max: 3000 },
-  { label: '$30–$50', min: 3000, max: 5000 },
+  { label: '$1–$15', min: 100, max: 1500 },
 ] as const
 
 export const ALLOWED_TAGS = [
@@ -42,9 +39,9 @@ export const CHAOS_SEEDS = [
   { emoji: '🎨', paid: 5, outcome: 'received my cat drawn as a Victorian duchess. framed it.' },
   { emoji: '🔥', paid: 15, outcome: 'my LinkedIn got annihilated in 3 sentences. sent it to my boss.' },
   { emoji: '🤓', paid: 5, outcome: "someone reviewed my code and found a bug I'd had for 2 years" },
-  { emoji: '😭', paid: 30, outcome: 'got a personalized breakup speech written for me. 10/10 would recommend' },
+  { emoji: '😭', paid: 12, outcome: 'got a personalized breakup speech written for me. 10/10 would recommend' },
   { emoji: '🎵', paid: 15, outcome: 'my startup name was turned into a sea shanty. investors loved it.' },
-  { emoji: '🐱', paid: 5, outcome: 'received a pirate accent narration of my grocery list. peak content.' },
+  { emoji: '🐱', paid: 7, outcome: 'received a pirate accent narration of my grocery list. peak content.' },
 ]
 
 export const LOADING_MESSAGES = [

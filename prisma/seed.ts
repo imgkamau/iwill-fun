@@ -85,11 +85,10 @@ const SEED_OFFERS = [
     contactInfo: 'Email namegenie@proton.me with your startup name + description',
     sellerIndex: 3,
   },
-  // $15–$30 (max=3000)
   {
     title: 'I will draw you as a Renaissance painting',
     description: "Send a selfie and I'll digitally paint you in the style of a 16th-century Flemish master. Complete with dramatic lighting, a mysterious background, and questionable fashion choices.",
-    price: 3000,
+    price: 1500,
     tags: ['art', 'design'],
     contactInfo: 'Email artgremlin@proton.me with a clear front-facing selfie',
     sellerIndex: 1,
@@ -97,24 +96,15 @@ const SEED_OFFERS = [
   {
     title: 'I will audit your entire Twitter/X presence',
     description: "I'll read your last 100 tweets and write a 500-word personality assessment + roast combo. You'll learn things about yourself you can't unlearn. Includes actionable advice you'll ignore.",
-    price: 3000,
+    price: 1500,
     tags: ['roast', 'advice', 'savage'],
     contactInfo: 'DM @roastmaster on Twitter with your handle',
     sellerIndex: 0,
   },
   {
-    title: 'I will debug your worst bug for 1 hour',
-    description: "Share your screen or repo. I'll spend a focused hour on whatever cursed bug has been haunting you. I've seen things. I might cry. But I'll ship a fix or a clear explanation of why you're doomed.",
-    price: 3000,
-    tags: ['code', 'nerdy', 'review'],
-    contactInfo: 'Email codewhisperer@proton.me to schedule a 1-hour debugging session',
-    sellerIndex: 2,
-  },
-  // $30–$50 (max=5000)
-  {
     title: 'I will write your villain origin story',
     description: "Give me 5 facts about yourself and a grievance you hold against the world. I'll write a 600-word villain origin story for you in the style of a Marvel movie. Become the antagonist you were always meant to be.",
-    price: 5000,
+    price: 1500,
     tags: ['writing', 'comedy'],
     contactInfo: 'Email chaoscoach@proton.me with your 5 facts + grievance',
     sellerIndex: 4,
@@ -122,7 +112,7 @@ const SEED_OFFERS = [
   {
     title: 'I will illustrate your most chaotic life story',
     description: "Tell me your most chaotic real-life story in 200 words or less. I'll create a 4-panel comic strip illustration of it, complete with dramatic facial expressions and sound effects.",
-    price: 5000,
+    price: 1500,
     tags: ['art', 'comedy', 'design'],
     contactInfo: 'Email artgremlin@proton.me with your chaotic story',
     sellerIndex: 1,
