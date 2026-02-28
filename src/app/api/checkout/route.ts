@@ -8,6 +8,7 @@ import { BUDGET_RANGES } from '@/lib/constants'
 const CheckoutSchema = z.object({
   budgetMin: z.number().int().positive(),
   budgetMax: z.number().int().positive(),
+  amount: z.number().int().positive(),
 })
 
 export async function POST(request: NextRequest) {
@@ -28,12 +29,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: result.error.flatten() }, { status: 400 })
   }
 
-  const { budgetMin, budgetMax } = result.data
+  const { budgetMin, budgetMax, amount } = result.data
 
-  // Validate this is a real budget range
+  // Validate this is a real budget range and the amount falls within it
   const validRange = BUDGET_RANGES.find((r) => r.min === budgetMin && r.max === budgetMax)
   if (!validRange) {
     return NextResponse.json({ error: 'Invalid budget range' }, { status: 400 })
+  }
+  if (amount < budgetMin || amount > budgetMax) {
+    return NextResponse.json({ error: 'Amount must be within the selected range' }, { status: 400 })
   }
 
   const clerkUser = await currentUser()
@@ -55,7 +59,7 @@ export async function POST(request: NextRequest) {
   const matchingOfferCount = await prisma.offer.count({
     where: {
       isActive: true,
-      price: { gte: budgetMin, lte: budgetMax },
+      price: { gte: budgetMin, lte: amount },
       sellerId: { not: user.id },
     },
   })
@@ -76,7 +80,7 @@ export async function POST(request: NextRequest) {
       {
         price_data: {
           currency: 'usd',
-          unit_amount: budgetMax,
+          unit_amount: amount,
           product_data: {
             name: `Blind Micro-Favor (${validRange.label})`,
             description: 'A random "I will..." favor matched to your budget. Surprise awaits!',
@@ -91,7 +95,7 @@ export async function POST(request: NextRequest) {
     metadata: {
       buyerId: user.id,
       budgetMin: String(budgetMin),
-      budgetMax: String(budgetMax),
+      budgetMax: String(amount),
     },
   })
 
@@ -99,9 +103,9 @@ export async function POST(request: NextRequest) {
   await prisma.purchase.create({
     data: {
       budgetMin,
-      budgetMax,
+      budgetMax: amount,
       stripeSessionId: session.id,
-      amountPaid: budgetMax,
+      amountPaid: amount,
       buyerId: user.id,
     },
   })
