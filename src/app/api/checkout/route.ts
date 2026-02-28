@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { stripe } from '@/lib/stripe'
 import { BUDGET_RANGES } from '@/lib/constants'
+import { getOrCreateUser } from '@/lib/get-or-create-user'
 
 const CheckoutSchema = z.object({
   budgetMin: z.number().int().positive(),
@@ -45,14 +46,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const user = await prisma.user.upsert({
-    where: { clerkId: userId },
-    update: {},
-    create: {
-      clerkId: userId,
-      email: clerkUser.emailAddresses[0]?.emailAddress ?? '',
-      name: clerkUser.fullName ?? clerkUser.firstName ?? null,
-    },
+  const user = await getOrCreateUser({
+    clerkId: userId,
+    email: clerkUser.emailAddresses[0]?.emailAddress ?? '',
+    name: clerkUser.fullName ?? clerkUser.firstName ?? null,
   })
 
   // Check that at least one matching offer exists (excluding buyer's own offers)

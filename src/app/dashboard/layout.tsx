@@ -1,7 +1,7 @@
-import { auth } from '@clerk/nextjs/server'
+import { auth, currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { prisma } from '@/lib/prisma'
+import { getOrCreateUser } from '@/lib/get-or-create-user'
 
 export default async function DashboardLayout({
   children,
@@ -13,18 +13,14 @@ export default async function DashboardLayout({
     redirect('/sign-in')
   }
 
-  // Ensure user exists in DB (upsert on first visit)
-  const clerkUser = await auth()
-  const { sessionClaims } = clerkUser
-  await prisma.user.upsert({
-    where: { clerkId: userId },
-    update: {},
-    create: {
+  const clerkUser = await currentUser()
+  if (clerkUser) {
+    await getOrCreateUser({
       clerkId: userId,
-      email: (sessionClaims?.email as string) ?? '',
-      name: (sessionClaims?.name as string) ?? null,
-    },
-  })
+      email: clerkUser.emailAddresses[0]?.emailAddress ?? '',
+      name: clerkUser.fullName ?? clerkUser.firstName ?? null,
+    })
+  }
 
   return (
     <div className="flex flex-col gap-6">
