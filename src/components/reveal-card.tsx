@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { TagBadge } from '@/components/tag-badge'
 import { FeedbackForm } from '@/components/feedback-form'
-import { ShareButton } from '@/components/share-button'
+import { ShareChaosButton } from '@/components/share-chaos-button'
 import { MessageThread } from '@/components/message-thread'
 import Link from 'next/link'
 import { LOADING_MESSAGES } from '@/lib/constants'
@@ -41,6 +41,7 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
   const [loadingMsg, setLoadingMsg] = useState(LOADING_MESSAGES[0])
   const pollCount = useRef(0)
   const confettiRef = useRef(false)
+  const captureRef = useRef<HTMLDivElement>(null)
 
   // Cycle through funny loading messages
   useEffect(() => {
@@ -155,9 +156,6 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
     )
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? ''
-  const shareText = `I paid $${(amountPaid / 100).toFixed(0)} blind and got: "${offer.title}" 😂 Try it: ${appUrl}/buy #BlindFavor #IWillFun`
-
   return (
     <div className="flex flex-col items-center gap-6 py-8">
       <div className="text-6xl">🎉</div>
@@ -168,7 +166,7 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
         </p>
       </div>
 
-      <Card className="w-full max-w-lg">
+      <Card ref={captureRef} className="w-full max-w-lg">
         <CardHeader>
           <CardTitle className="text-xl">{offer.title}</CardTitle>
           <div className="flex gap-1 flex-wrap">
@@ -185,19 +183,13 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
         </CardContent>
       </Card>
 
-      <div className="flex gap-3 flex-wrap justify-center">
-        <Button
-          variant="outline"
-          onClick={() => {
-            if (navigator.share) {
-              navigator.share({ text: shareText, url: `${appUrl}/buy` }).catch(() => null)
-            } else {
-              navigator.clipboard.writeText(shareText).catch(() => null)
-            }
-          }}
-        >
-          ↗ Share your chaos
-        </Button>
+      <div className="flex gap-3 flex-wrap justify-center items-start">
+        <ShareChaosButton
+          captureRef={captureRef}
+          offerTitle={offer.title}
+          amountPaid={amountPaid}
+          tags={offer.tags}
+        />
         <Button asChild>
           <Link href="/dashboard/purchases">View all purchases</Link>
         </Button>
