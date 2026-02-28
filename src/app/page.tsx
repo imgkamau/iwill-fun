@@ -64,7 +64,7 @@ export default function HomePage() {
               <CardTitle>Pick your budget</CardTitle>
             </CardHeader>
             <CardContent className="text-muted-foreground">
-              Choose a budget range — $1, $5, $15, or $30. Pay that much. Simple.
+              Slide to pick any amount from $1 to $15. That's exactly what you'll pay.
             </CardContent>
           </Card>
           <Card>
