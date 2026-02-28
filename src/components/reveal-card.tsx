@@ -41,7 +41,6 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
   const [loadingMsg, setLoadingMsg] = useState(LOADING_MESSAGES[0])
   const pollCount = useRef(0)
   const confettiRef = useRef(false)
-  const captureRef = useRef<HTMLDivElement>(null)
 
   // Cycle through funny loading messages
   useEffect(() => {
@@ -166,7 +165,7 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
         </p>
       </div>
 
-      <Card ref={captureRef} className="w-full max-w-lg">
+      <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle className="text-xl">{offer.title}</CardTitle>
           <div className="flex gap-1 flex-wrap">
@@ -185,10 +184,11 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
 
       <div className="flex gap-3 flex-wrap justify-center items-start">
         <ShareChaosButton
-          captureRef={captureRef}
           offerTitle={offer.title}
           amountPaid={amountPaid}
           tags={offer.tags}
+          description={offer.description}
+          sellerName={offer.seller.name ? offer.seller.name.split(' ')[0] : 'Anonymous'}
         />
         <Button asChild>
           <Link href="/dashboard/purchases">View all purchases</Link>
