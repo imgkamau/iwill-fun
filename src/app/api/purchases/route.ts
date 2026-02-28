@@ -32,6 +32,7 @@ export async function GET(request: NextRequest) {
             title: true,
             description: true,
             tags: true,
+            contactInfo: true,
             seller: { select: { name: true } },
           },
         },
@@ -40,6 +41,11 @@ export async function GET(request: NextRequest) {
 
     if (!purchase) {
       return NextResponse.json({ error: 'Purchase not found' }, { status: 404 })
+    }
+
+    // Strip contactInfo unless paid
+    if (purchase.status !== 'PAID' && purchase.offer) {
+      return NextResponse.json({ ...purchase, offer: { ...purchase.offer, contactInfo: null } })
     }
 
     return NextResponse.json(purchase)
