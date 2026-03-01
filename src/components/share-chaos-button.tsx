@@ -119,7 +119,8 @@ function buildCanvas(
   ctx.globalAlpha = 1
 
   // 4. Hook text
-  const dollars = (amountPaid / 100).toFixed(0)
+  const free = amountPaid === 0
+  const dollars = free ? 'FREE' : `$${(amountPaid / 100).toFixed(0)}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
 
@@ -128,11 +129,11 @@ function buildCanvas(
 
   ctx.fillStyle = '#ffd93d'
   ctx.font = 'bold 128px Arial, sans-serif'
-  ctx.fillText(`$${dollars}`, W / 2, 380)
+  ctx.fillText(dollars, W / 2, 380)
 
   ctx.fillStyle = '#ffffff'
   ctx.font = '64px Arial, sans-serif'
-  ctx.fillText(`I paid $${dollars} blind`, W / 2, 476)
+  ctx.fillText(free ? 'I got this completely FREE' : `I paid ${dollars} blind`, W / 2, 476)
 
   ctx.font = 'bold 70px Arial, sans-serif'
   ctx.fillText('and got THIS \u{1F602}\u{1F3F4}\u{200D}\u{2620}\u{FE0F}', W / 2, 572)
@@ -308,7 +309,9 @@ export function ShareChaosButton({
       const file = new File([blob], `chaos-reveal-${Date.now()}.png`, { type: 'image/png' })
       await navigator.share({
         files: [file],
-        text: `I paid $${(amountPaid / 100).toFixed(0)} blind on snowrequest.com and got THIS 😂 #IWillFun`,
+        text: amountPaid === 0
+          ? `I got a free blind surprise on snowrequest.com and it was THIS 😂 #IWillFun`
+          : `I paid $${(amountPaid / 100).toFixed(0)} blind on snowrequest.com and got THIS 😂 #IWillFun`,
       })
     } catch {
       // user cancelled or not supported

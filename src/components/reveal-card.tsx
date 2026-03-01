@@ -161,7 +161,7 @@ export function RevealCard({ stripeSessionId }: RevealCardProps) {
       <div className="text-center">
         <h2 className="text-3xl font-extrabold">Your surprise is revealed!</h2>
         <p className="text-muted-foreground mt-1">
-          You paid ${(amountPaid / 100).toFixed(2)}
+          {amountPaid === 0 ? '🎁 Free launch reveal' : `You paid $${(amountPaid / 100).toFixed(2)}`}
         </p>
       </div>
 

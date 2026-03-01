@@ -1,3 +1,6 @@
+// Free launch period — no Stripe charges before this date
+export const FREE_UNTIL = '2026-05-01T00:00:00.000Z'
+
 export const BUDGET_RANGES = [
   { label: 'Chaos Starter', min: 100,  max: 500  },
   { label: 'Chaos Regular', min: 500,  max: 1000 },

@@ -4,8 +4,11 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
-import { BUDGET_RANGES } from '@/lib/constants'
+import { BUDGET_RANGES, FREE_UNTIL } from '@/lib/constants'
 import { cn } from '@/lib/utils'
+
+const isFree = new Date() < new Date(FREE_UNTIL)
+const daysLeft = Math.ceil((new Date(FREE_UNTIL).getTime() - Date.now()) / 86_400_000)
 
 const TIER_UI = [
   {
@@ -73,9 +76,25 @@ export function BudgetPicker() {
 
   return (
     <div className="flex flex-col gap-6 max-w-lg">
+      {isFree && (
+        <div className="flex items-center gap-2 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3">
+          <span className="text-lg">🎁</span>
+          <div>
+            <p className="text-sm font-semibold text-green-600 dark:text-green-400">
+              Free during launch — no card needed
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {daysLeft} days left in the free period
+            </p>
+          </div>
+        </div>
+      )}
+
       <p className="text-muted-foreground">
-        Pick a tier, set your amount, pay blind. You won&apos;t know what you&apos;re
-        getting until after payment — that&apos;s the whole point.
+        Pick a tier, slide to your amount, and get matched with a random surprise.
+        {isFree
+          ? " It's completely free right now — no payment required."
+          : " You won't know what you're getting until after payment — that's the whole point."}
       </p>
 
       {/* Tier cards */}
@@ -114,7 +133,7 @@ export function BudgetPicker() {
       <div className="flex flex-col gap-4 p-6 rounded-xl border bg-muted/30">
         <div className="flex items-center justify-between">
           <p className="text-sm font-medium text-muted-foreground">
-            How much in this tier?
+            {isFree ? 'Pick your tier value (controls your match):' : 'How much in this tier?'}
           </p>
           <span className="text-4xl font-black text-primary">${amountDollars}</span>
         </div>
@@ -141,12 +160,17 @@ export function BudgetPicker() {
       {error && <p className="text-sm text-destructive">{error}</p>}
 
       <Button size="lg" disabled={loading} onClick={handleBuy} className="w-full">
-        {loading ? 'Creating your mystery...' : `Buy blind for $${amountDollars} →`}
+        {loading
+          ? 'Matching you with a surprise...'
+          : isFree
+            ? `Get your surprise free →`
+            : `Buy blind for $${amountDollars} →`}
       </Button>
 
       <p className="text-xs text-muted-foreground text-center">
-        Powered by Stripe. Your payment is secure. If no offers match your amount,
-        you won&apos;t be charged.
+        {isFree
+          ? 'No card, no payment. Just chaos. 🎲'
+          : 'Powered by Stripe. Your payment is secure. If no offers match your amount, you won\'t be charged.'}
       </p>
     </div>
   )
