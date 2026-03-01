@@ -1,5 +1,7 @@
 export const BUDGET_RANGES = [
-  { label: '$1–$15', min: 100, max: 1500 },
+  { label: 'Chaos Starter', min: 100,  max: 500  },
+  { label: 'Chaos Regular', min: 500,  max: 1000 },
+  { label: 'Chaos Premium', min: 1000, max: 2000 },
 ] as const
 
 export const ALLOWED_TAGS = [
