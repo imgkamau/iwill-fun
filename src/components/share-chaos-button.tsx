@@ -133,7 +133,7 @@ function buildCanvas(
 
   ctx.fillStyle = '#ffffff'
   ctx.font = '64px Arial, sans-serif'
-  ctx.fillText(free ? 'I got this completely FREE' : `I paid ${dollars} blind`, W / 2, 476)
+  ctx.fillText(free ? 'I went in completely blind' : `I paid ${dollars} blind`, W / 2, 476)
 
   ctx.font = 'bold 70px Arial, sans-serif'
   ctx.fillText('and got THIS \u{1F602}\u{1F3F4}\u{200D}\u{2620}\u{FE0F}', W / 2, 572)

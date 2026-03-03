@@ -31,7 +31,11 @@
       "Bash(DATABASE_URL=\"postgresql://postgres:BUzaAZwjyTeUhATIIReLsvqwtBtRnNRe@crossover.proxy.rlwy.net:27784/railway\" npx ts-node:*)",
       "Bash(MSYS_NO_PATHCONV=1 :/Users/gwaru/AppData/Roaming/npm/railway.cmd variables:*)",
       "Bash(C:/Users/gwaru/AppData/Roaming/npm/railway.cmd logs:*)",
-      "Bash(mkdir:*)"
+      "Bash(mkdir:*)",
+      "Bash(DATABASE_URL=\"postgresql://postgres:BUzaAZwjyTeUhATIIReLsvqwtBtRnNRe@crossover.proxy.rlwy.net:27784/railway\" npx prisma:*)",
+      "Bash(DATABASE_URL=\"postgresql://postgres:BUzaAZwjyTeUhATIIReLsvqwtBtRnNRe@crossover.proxy.rlwy.net:27784/railway\" node:*)",
+      "Bash(git push:*)",
+      "Bash(source:*)"
     ]
   }
 }

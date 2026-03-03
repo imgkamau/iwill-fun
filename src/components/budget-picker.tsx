@@ -81,10 +81,7 @@ export function BudgetPicker() {
           <span className="text-lg">🎁</span>
           <div>
             <p className="text-sm font-semibold text-green-600 dark:text-green-400">
-              Free during launch — no card needed
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {daysLeft} days left in the free period
+              Free — no card needed
             </p>
           </div>
         </div>
@@ -120,7 +117,7 @@ export function BudgetPicker() {
               )}
               <span className="text-2xl">{u.emoji}</span>
               <span className="text-sm font-bold leading-tight">{t.label}</span>
-              <span className="text-xs text-muted-foreground">
+              <span className="hidden text-xs text-muted-foreground">
                 ${t.min / 100}–${t.max / 100}
               </span>
               <span className="text-xs text-muted-foreground italic">{u.tagline}</span>
@@ -130,7 +127,7 @@ export function BudgetPicker() {
       </div>
 
       {/* Slider */}
-      <div className="flex flex-col gap-4 p-6 rounded-xl border bg-muted/30">
+      <div className="hidden flex-col gap-4 p-6 rounded-xl border bg-muted/30">
         <div className="flex items-center justify-between">
           <p className="text-sm font-medium text-muted-foreground">
             {isFree ? 'Pick your tier value (controls your match):' : 'How much in this tier?'}
